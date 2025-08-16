@@ -310,6 +310,7 @@ namespace CameraPlus.Behaviours
             _cam.orthographicSize = Config.cameraExtensions.orthographicSize;
             _cam.nearClipPlane = Config.cameraExtensions.nearClip;
             _cam.farClipPlane = Config.cameraExtensions.farClip;
+            Config.SetChromaKey();
 
             effectElements = Config.cameraEffect;
             ScreenRect = Config.rect;

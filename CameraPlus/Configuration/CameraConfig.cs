@@ -104,6 +104,8 @@ namespace CameraPlus.Configuration
             glitchFrequency = 0.1f,
             glitchScale = 1
         };
+        [JsonProperty("ChromaKey")]
+        private ChromaKeySettings _chromaKey = new ChromaKeySettings();
 
         public bool thirdPerson
         {
@@ -204,6 +206,7 @@ namespace CameraPlus.Configuration
         public vmcProtocolElements vmcProtocol { get => _vmcProtocol; set { _vmcProtocol = value; } }
         public webCameraElements webCamera { get => _webCameraElements; set { _webCameraElements = value; } }
         public CameraEffectStruct cameraEffect { get => _cameraEffect; set { _cameraEffect = value; } }
+        public ChromaKeySettings Chromakey { get => _chromaKey; set { _chromaKey = value; } }
 
         public bool DoFEnable { get => _cameraEffect.enableDOF; set { _cameraEffect.enableDOF = value; } }
         public float DoFFocusDistance { get => _cameraEffect.dofFocusDistance; set { _cameraEffect.dofFocusDistance = value; } }
@@ -704,6 +707,10 @@ namespace CameraPlus.Configuration
                 builder &= ~(1 << Layer.Notes);
             }
 
+            if (Chromakey.enable)
+            {
+                builder &= ~Chromakey.layerMask;
+            }
             cam._cam.cullingMask = builder;
         }
 
@@ -807,6 +814,16 @@ namespace CameraPlus.Configuration
             return cameraEffectStruct;
         }
 
+        internal virtual void SetChromaKey()
+        {
+            if (!cam) return;
+            if (!Chromakey.enable)
+            {
+                return;
+            }
+            cam._cam.clearFlags = CameraClearFlags.Color;
+            cam._cam.backgroundColor = Chromakey.chromaKeyColor;
+        }
     }
 
     public class cameraLockElements
@@ -1070,6 +1087,30 @@ namespace CameraPlus.Configuration
                 glitchFrameRate = value[3];
                 glitchFrequency = value[4];
                 glitchScale = value[5];
+            }
+        }
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
+    public class ChromaKeySettings
+    {
+        [JsonProperty("Enable")]
+        public bool enable = false;
+        [JsonProperty("Color")]
+        private float[] color = new float[] { 0f, 1f, 0f };
+        [JsonProperty("Layermask")]
+        public int layerMask = 941154327; // Layer 0,1,2,4,13,14,15,19,20,27,28,29
+        public Color chromaKeyColor
+        {
+            get
+            {
+                return new Color(color[0], color[1], color[2], 0);
+            }
+            set
+            {
+                color[0] = value.r;
+                color[1] = value.g;
+                color[2] = value.b;
             }
         }
     }

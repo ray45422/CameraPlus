@@ -472,6 +472,8 @@ namespace CameraPlus.UI
                                     if (MenuUI.ToggleSwitch(6, 28, "Show VR only", _cameraPlus.Config.PreviewCameraVROnly, 6, 3, 1.5f))
                                         _cameraPlus.Config.PreviewCameraVROnly = !_cameraPlus.Config.PreviewCameraVROnly;
                                 }
+                                if (MenuUI.ToggleSwitch(0, 32, "Chroma Key", _cameraPlus.Config.Chromakey.enable, 6, 3, 1.5f))
+                                    _cameraPlus.Config.Chromakey.enable = !_cameraPlus.Config.Chromakey.enable;
                                 break;
                         }
                         if (MenuUI.Button(0, 36, "Back top menu", 12, 2))
